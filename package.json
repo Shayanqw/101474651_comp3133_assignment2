@@ -1,0 +1,11 @@
+{
+  "name": "101474651-comp3133-assig2-monorepo",
+  "private": true,
+  "description": "Root helpers — real apps live in backend/ and 101474651_comp3133_assignment2/",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix 101474651_comp3133_assignment2",
+    "backend": "npm start --prefix backend",
+    "backend:dev": "npm run dev --prefix backend",
+    "frontend": "npm start --prefix 101474651_comp3133_assignment2"
+  }
+}

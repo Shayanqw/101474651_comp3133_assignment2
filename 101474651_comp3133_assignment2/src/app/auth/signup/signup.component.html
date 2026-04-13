@@ -1,0 +1,87 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card card-elevated">
+        <div class="card-body p-4">
+          <h2 class="h4 text-center mb-4">Sign up</h2>
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="mb-3">
+              <label class="form-label" for="su-user">Username</label>
+              <input
+                id="su-user"
+                type="text"
+                class="form-control"
+                formControlName="username"
+                autocomplete="username"
+                appMarkInvalid
+              />
+              <div class="invalid-feedback" *ngIf="form.controls.username.errors?.['required']">
+                Username is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="form.controls.username.errors?.['minlength']">
+                At least 2 characters.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="su-email">Email</label>
+              <input
+                id="su-email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+                autocomplete="email"
+                appMarkInvalid
+              />
+              <div class="invalid-feedback" *ngIf="form.controls.email.errors?.['required']">
+                Email is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="form.controls.email.errors?.['email']">
+                Enter a valid email address.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="su-pass">Password</label>
+              <input
+                id="su-pass"
+                type="password"
+                class="form-control"
+                formControlName="password"
+                autocomplete="new-password"
+                appMarkInvalid
+              />
+              <div class="invalid-feedback" *ngIf="form.controls.password.errors?.['required']">
+                Password is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="form.controls.password.errors?.['minlength']">
+                At least 6 characters.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="su-pass2">Confirm password</label>
+              <input
+                id="su-pass2"
+                type="password"
+                class="form-control"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+                appMarkInvalid
+              />
+              <div class="invalid-feedback" *ngIf="form.controls.confirmPassword.errors?.['required']">
+                Please confirm your password.
+              </div>
+            </div>
+            <div class="alert alert-danger py-2" *ngIf="errorMessage" role="alert">
+              {{ errorMessage }}
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary" [disabled]="loading">
+                {{ loading ? 'Creating…' : 'Sign up' }}
+              </button>
+              <a routerLink="/login" class="btn btn-outline-secondary">Back to login</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

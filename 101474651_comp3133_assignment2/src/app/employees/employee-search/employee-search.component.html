@@ -1,0 +1,61 @@
+<div class="container pb-5">
+  <h1 class="h3 text-center mb-2">Employee search</h1>
+  <p class="text-center text-muted mb-4">
+    Find employees by department and/or position (partial match, case-insensitive).
+  </p>
+
+  <div class="card card-elevated mb-4">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="search()" class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label class="form-label" for="qdep">Department</label>
+          <input id="qdep" class="form-control" formControlName="department" placeholder="e.g. Engineering" />
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="qpos">Position</label>
+          <input id="qpos" class="form-control" formControlName="position" placeholder="e.g. Developer" />
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1" [disabled]="loading">
+            {{ loading ? '…' : 'Search' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="clear()">Clear</button>
+        </div>
+      </form>
+      <div class="alert alert-warning mt-3 mb-0" *ngIf="error" role="alert">{{ error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="searched && !loading && !error">
+    <h2 class="h5 mb-3">Search results ({{ results.length }})</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of results; trackBy: trackByEmpId">
+            <td>{{ e | employeeFullName }}</td>
+            <td>{{ e.email }}</td>
+            <td><span class="badge text-bg-secondary">{{ e.department }}</span></td>
+            <td><span class="badge text-bg-info text-dark">{{ e.position }}</span></td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" [routerLink]="['/view-employee', e.id]">View</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-muted" *ngIf="results.length === 0">No employees matched your criteria.</p>
+  </div>
+
+  <div class="text-center mt-4">
+    <a routerLink="/employees" class="btn btn-link">Back to full employee list</a>
+  </div>
+</div>

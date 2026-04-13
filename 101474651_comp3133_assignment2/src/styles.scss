@@ -1,0 +1,27 @@
+@import "bootstrap/scss/bootstrap";
+
+$app-nav-bg: #343a40;
+
+body {
+  min-height: 100vh;
+  background-color: #f4f6f8;
+}
+
+.app-navbar {
+  background-color: $app-nav-bg;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-bg: rgba(0, 0, 0, 0.03);
+}
+
+.card-elevated {
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.img-thumb-emp {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}

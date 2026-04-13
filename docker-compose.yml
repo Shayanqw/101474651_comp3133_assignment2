@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongodb
+    environment:
+      PORT: '4000'
+      MONGO_URI: mongodb://mongodb:27017/comp3133_assignment2
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      CORS_ORIGIN: http://localhost:4200,http://127.0.0.1:4200
+      # When ng serve uses another port (e.g. 13307), this still allows localhost.
+      CORS_ALLOW_LOCALHOST_PORTS: '1'
+
+volumes:
+  mongo-data:

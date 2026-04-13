@@ -1,0 +1,57 @@
+<div class="container pb-5">
+  <h1 class="h3 text-center mb-4">Employees List</h1>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <a routerLink="/add-employee/_add" class="btn btn-primary">Add Employee</a>
+    <a routerLink="/search" class="btn btn-outline-primary">Search by department / position</a>
+  </div>
+
+  <div class="text-center py-5" *ngIf="loading">Loading employees…</div>
+  <div class="alert alert-danger" *ngIf="error && !loading" role="alert">{{ error }}</div>
+
+  <div class="table-responsive" *ngIf="!loading && !error">
+    <table class="table table-striped table-hover align-middle bg-white rounded shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Photo</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Department</th>
+          <th scope="col">Position</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of employees; trackBy: trackByEmpId">
+          <td>
+            <img
+              *ngIf="e.profilePicture"
+              [src]="e.profilePicture"
+              alt=""
+              class="img-thumb-emp"
+            />
+            <span *ngIf="!e.profilePicture" class="text-muted small">—</span>
+          </td>
+          <td>{{ e | employeeFullName }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.department }}</td>
+          <td>{{ e.position }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-info text-white me-1" [routerLink]="['/update-employee', e.id]">
+              Update
+            </a>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger me-1"
+              (click)="deleteEmp(e.id, displayName(e))"
+            >
+              Delete
+            </button>
+            <a class="btn btn-sm btn-primary" [routerLink]="['/view-employee', e.id]">View</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="employees.length === 0" class="text-muted">No employees yet. Add one to get started.</p>
+  </div>
+</div>

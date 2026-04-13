@@ -1,0 +1,22 @@
+# Render Blueprint: connect repo, set env MONGO_URI + CORS_ORIGIN (your Netlify/Vercel URL).
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: comp3133-assignment2-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PORT
+        value: "4000"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false

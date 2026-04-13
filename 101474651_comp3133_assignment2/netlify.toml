@@ -1,0 +1,13 @@
+# Netlify: set "Base directory" to this folder (101474651_comp3133_assignment2) in site settings,
+# or adjust publish path if building from repo root.
+[build]
+  command = "npm ci && npx ng build --configuration production"
+  publish = "dist/101474651_comp3133_assignment2/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,30 @@
+<div class="container py-4">
+  <div class="row justify-content-end">
+    <div class="col-lg-6">
+      <div class="card card-elevated" *ngIf="!loading && employee">
+        <div class="card-body p-4">
+          <h2 class="h4 text-center mb-4">View Employee Details</h2>
+          <div class="text-center mb-3" *ngIf="employee.profilePicture">
+            <img [src]="employee.profilePicture" alt="" class="img-fluid rounded" style="max-height: 200px" />
+          </div>
+          <dl class="row mb-0">
+            <dt class="col-sm-5">Employee name</dt>
+            <dd class="col-sm-7">{{ employee | employeeFullName }}</dd>
+            <dt class="col-sm-5">Email</dt>
+            <dd class="col-sm-7">{{ employee.email }}</dd>
+            <dt class="col-sm-5">Department</dt>
+            <dd class="col-sm-7">{{ employee.department }}</dd>
+            <dt class="col-sm-5">Position</dt>
+            <dd class="col-sm-7">{{ employee.position }}</dd>
+          </dl>
+          <div class="mt-4">
+            <a routerLink="/employees" class="btn btn-outline-secondary">Back to list</a>
+            <a class="btn btn-primary ms-2" [routerLink]="['/update-employee', employee.id]">Update</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center py-5" *ngIf="loading">Loading…</div>
+      <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    </div>
+  </div>
+</div>

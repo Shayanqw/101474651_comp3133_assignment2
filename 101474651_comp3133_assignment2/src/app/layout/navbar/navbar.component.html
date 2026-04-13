@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-md navbar-dark app-navbar mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/employees">Employee Management App</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navMain"
+      aria-controls="navMain"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-md-0" *ngIf="loggedIn">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/employees" routerLinkActive="active">Employees</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/search" routerLinkActive="active">Search</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <span
+          class="badge rounded-pill"
+          *ngIf="apiReachable !== null"
+          [class.bg-success]="apiReachable"
+          [class.bg-secondary]="!apiReachable"
+          title="Backend health (Axios GET /health)"
+        >
+          API {{ apiReachable ? 'up' : 'down' }}
+        </span>
+        <span class="text-white-50 small" *ngIf="loggedIn && displayName">{{ displayName }}</span>
+        <a class="btn btn-outline-light btn-sm" routerLink="/login" *ngIf="!loggedIn">Login</a>
+        <a class="btn btn-outline-light btn-sm" routerLink="/signup" *ngIf="!loggedIn">Sign up</a>
+        <button type="button" class="btn btn-danger btn-sm" *ngIf="loggedIn" (click)="logout()">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
