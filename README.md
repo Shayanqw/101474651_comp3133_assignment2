@@ -57,8 +57,6 @@ Then still run `ng serve` from `101474651_comp3133_assignment2` as above.
 | [DEPLOY.md](DEPLOY.md) | Cloud deploy, env vars, production URLs |
 | [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) | D2L ZIP, screenshots, test account comment |
 
-**Private repo:** add collaborator **`pritamworld`**.
-
 ---
 
 **Course:** George Brown College · COMP 3133 Full Stack Development II · Student **101474651**
